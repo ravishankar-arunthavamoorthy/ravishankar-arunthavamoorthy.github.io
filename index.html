@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ravishankar Arunthavamoorthy | Minimalist Portfolio</title>
+    
+    <!-- Google Fonts Import (Russo One for Headings and Ruda for Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ruda:wght@400..900&family=Russo+One&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons (Used for professional, minimal iconography) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /*
+         * 1. BASE STYLES & BACKGROUND
+         */
+        :root {
+            /* Custom Colors for theme (COCOA NOIR & AMBERLUX) */
+            --dark-bg-start: #342721; /* COCOA NOIR */
+            --dark-bg-end: #342721;   /* COCOA NOIR (Using same for solid dark background) */
+            --amber-accent-light: #DDC5A3; /* AMBERLUX */
+            --amber-accent-main: #DDC5A3;  /* AMBERLUX */
+            --text-color-main: #E5E7EB; /* Light gray for readability */
+            --text-color-secondary: #A0A0A0;
+            
+            /* Font Definitions */
+            --font-heading: 'Russo One', sans-serif;
+            --font-body: 'Ruda', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            /* Static dark gradient background is now the main background */
+            background: linear-gradient(135deg, var(--dark-bg-start), var(--dark-bg-end));
+            color: var(--text-color-main);
+            min-height: 100vh; 
+            /* FIXED SINGLE SCREEN VIEW */
+            overflow-x: hidden; 
+            overflow-y: hidden; 
+            font-family: var(--font-body); /* Ruda font */
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /*
+         * 2. TYPOGRAPHY
+         */
+        h1, h2, h3 {
+            /* Heading font - Russo One */
+            font-family: var(--font-heading);
+            color: var(--amber-accent-light); /* AMBERLUX accent */
+            letter-spacing: 0.1em;
+            text-shadow: 0 0 5px rgba(221, 197, 163, 0.4); /* Amber glow */
+        }
+        
+        h1 {
+            font-size: 3rem; /* Reduced size */
+        }
+
+        /*
+         * 3. LAYOUT & CONTAINERS
+         */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Hero section covers the initial viewport */
+        #hero {
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        /*
+         * 4. CALL TO ACTION (CTA)
+         */
+        .cta-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 3rem;
+        }
+        
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 1rem 2.5rem;
+            background-color: var(--amber-accent-main); /* AMBERLUX accent */
+            color: var(--dark-bg-start);
+            font-size: 1.25rem;
+            font-weight: bold;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+            text-shadow: none;
+        }
+        .cta-button:hover {
+            transform: scale(1.05);
+            background-color: var(--amber-accent-light); /* AMBERLUX accent */
+            box-shadow: 0 0 20px rgba(221, 197, 163, 0.8); /* Amber glow */
+        }
+        
+        /*
+         * 5. FOOTER
+         */
+        footer {
+            /* Changed back to fixed since content is single-screen again */
+            position: fixed; 
+            bottom: 0;
+            width: 100%;
+            padding: 0.75rem 0;
+            background: rgba(0, 0, 0, 0.3);
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-color-secondary);
+            border-top: 1px solid rgba(221, 197, 163, 0.1); /* Amber border */
+            z-index: 10;
+        }
+        
+        /*
+         * 6. MODAL STYLES
+         */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            z-index: 100;
+            display: none; /* Hidden by default */
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            /* Glass card aesthetic for the modal */
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 1.5rem;
+            border: 1px solid rgba(221, 197, 163, 0.3); /* Amber border */
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            max-width: 500px;
+            width: 100%;
+            padding: 2rem;
+            position: relative;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-button {
+            background: none;
+            border: none;
+            color: var(--amber-accent-light); /* AMBERLUX accent */
+            cursor: pointer;
+            font-size: 2rem;
+            line-height: 1;
+            transition: color 0.2s;
+        }
+        .close-button:hover {
+            color: var(--amber-accent-main); /* AMBERLUX accent */
+        }
+
+        /* Form styling */
+        .contact-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--amber-accent-light); /* AMBERLUX accent */
+            font-family: var(--font-body); /* Ruda font */
+            font-size: 1rem;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(221, 197, 163, 0.5); /* Amber border */
+            border-radius: 0.5rem;
+            background: rgba(52, 39, 33, 0.7); /* Dark background for input fields (COCOA NOIR) */
+            color: var(--text-color-main);
+            font-family: var(--font-body); /* Ruda font */
+            resize: none;
+            box-sizing: border-box;
+        }
+
+        .contact-form textarea {
+            min-height: 120px;
+        }
+        
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--amber-accent-main); /* AMBERLUX accent */
+            box-shadow: 0 0 5px var(--amber-accent-main); /* AMBERLUX accent */
+        }
+
+        /* Submit Button */
+        .submit-button {
+            width: 100%;
+            padding: 0.75rem;
+            margin-top: 1rem;
+            background-color: var(--amber-accent-main); /* AMBERLUX accent */
+            color: var(--dark-bg-start);
+            font-weight: bold;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .submit-button:hover {
+            background-color: var(--amber-accent-light); /* AMBERLUX accent */
+            transform: translateY(-2px);
+        }
+
+        /* Status message for form submission */
+        #form-status.success {
+            color: lightgreen;
+        }
+        #form-status.error {
+            color: red;
+        }
+
+        /* Animation for modal entry */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+
+        /*
+         * 7. MEDIA QUERIES (Responsiveness)
+         */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .container { padding: 0 1rem; }
+            .cta-button { padding: 0.75rem 1.5rem; font-size: 1rem;}
+        }
+
+        @media (max-width: 500px) {
+            h1 { font-size: 2rem; }
+            .modal-content {
+                margin: 0.5rem;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- 1. Hero Section -->
+        <section id="hero">
+            <div class="container hero-content">
+                <h1 class="font-extrabold mb-4">
+                    Ravishankar Arunthavamoorthy
+                </h1>
+                
+                <!-- CTA Button Group: Changed to open a modal form -->
+                <div class="cta-group">
+                    <button id="open-contact-modal" class="cta-button">
+                        Get in touch
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Footer is fixed at the bottom -->
+    <footer>
+        &copy; 2025 Ravi Shankar Arunthavamoorthy. Built with curiosity.
+    </footer>
+
+    <!-- Contact Form Modal (Hidden by Default) -->
+    <div id="contact-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="margin: 0; color: var(--amber-accent-light);">Send Me a Message</h3>
+                <button id="close-contact-modal" class="close-button">&times;</button>
+            </div>
+            
+            <!-- FORM ACTION UPDATED TO USE Formspree ENDPOINT -->
+            <form id="contact-form" action="https://formspree.io/f/mldopakd" method="POST" class="contact-form">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" required placeholder="John Doe">
+                
+                <label for="email">Your Email</label>
+                <input type="email" id="email" name="email" required placeholder="you@example.com">
+                
+                <!-- Hidden field for easy identification in your emails -->
+                <input type="hidden" name="_subject" value="New Portfolio Contact from Ravishankar's Website">
+
+                <label for="message">Your Message</label>
+                <textarea id="message" name="message" required placeholder="Tell me about your project or inquiry..."></textarea>
+                
+                <button type="submit" class="submit-button">Send Message</button>
+            </form>
+            <p id="form-status" style="margin-top: 1rem; text-align: center; display: none;"></p>
+        </div>
+    </div>
+
+    <!-- JavaScript for Modal Logic and Form Submission -->
+    <script>
+        const modal = document.getElementById('contact-modal');
+        const openButton = document.getElementById('open-contact-modal');
+        const closeButton = document.getElementById('close-contact-modal');
+        const form = document.getElementById('contact-form');
+        const formStatus = document.getElementById('form-status');
+
+        // Function to show the modal
+        openButton.addEventListener('click', () => {
+            modal.style.display = 'flex';
+        });
+
+        // Function to hide the modal
+        closeButton.addEventListener('click', () => {
+            modal.style.display = 'none';
+            formStatus.style.display = 'none'; // Clear status on close
+        });
+
+        // Close modal when clicking outside of it
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+                formStatus.style.display = 'none'; // Clear status on close
+            }
+        });
+        
+        // Handle form submission (AJAX for Formspree)
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            formStatus.style.display = 'block';
+            formStatus.textContent = "Sending message...";
+            formStatus.className = ''; // Clear classes
+            
+            const formData = new FormData(e.target);
+            const formAction = e.target.action;
+            
+            try {
+                const response = await fetch(formAction, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json' // Crucial for receiving a JSON response
+                    }
+                });
+
+                if (response.ok) {
+                    formStatus.textContent = "Success! Thank you for reaching out. I will reply soon.";
+                    formStatus.classList.add('success'); 
+                    form.reset(); 
+                } else {
+                    // Handle non-2xx status codes (Formspree sends 4xx/5xx on error)
+                    const data = await response.json();
+                    let errorMessage = "An error occurred during submission. Please try again.";
+
+                    if (data && data.errors) {
+                        errorMessage = "Validation Error: " + data.errors.map(err => err.field + ' ' + err.message).join(', ');
+                    } else if (data && data.error) {
+                         errorMessage = "Error: " + data.error;
+                    }
+                    
+                    formStatus.textContent = errorMessage;
+                    formStatus.classList.add('error');
+                }
+
+            } catch (error) {
+                console.error('Submission failed:', error);
+                formStatus.textContent = "Connection error. Please check your network.";
+                formStatus.classList.add('error');
+            }
+            
+            // Give user time to read the message
+            setTimeout(() => {
+                // Only hide if a success/error message is currently visible
+                if (formStatus.style.display !== 'none') {
+                    modal.style.display = 'none';
+                    formStatus.style.display = 'none';
+                }
+            }, 5000); 
+        });
+
+    </script>
+</body>
+</html>
